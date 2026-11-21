@@ -52,6 +52,7 @@
     "android/",
     ".expo/",
     "dist/",
-    "supabase/functions/"
+    "supabase/functions/",
+    "src/**/__tests__/"
   ]
 }

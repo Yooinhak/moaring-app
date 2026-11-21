@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import OfflineBanner from '../components/OfflineBanner';
+import { WelcomeProvider } from '../contexts/WelcomeContext';
 import FolderDetailScreen from '../screens/FolderDetailScreen';
 import MemberManageScreen from '../screens/MemberManageScreen';
 
@@ -21,12 +22,15 @@ const Stack = createNativeStackNavigator<MainStackParamList>();
 export default function MainStack() {
   return (
     <View style={{ flex: 1 }}>
-      <OfflineBanner />
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="MainTabs" component={TabNavigator} />
-        <Stack.Screen name="FolderDetail" component={FolderDetailScreen} />
-        <Stack.Screen name="MemberManage" component={MemberManageScreen} />
-      </Stack.Navigator>
+      {/* 웰컴 캐러셀은 오버레이 — 아래 화면·시트(초대 수락·공유 인텐트)는 그대로 마운트된다 */}
+      <WelcomeProvider>
+        <OfflineBanner />
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="MainTabs" component={TabNavigator} />
+          <Stack.Screen name="FolderDetail" component={FolderDetailScreen} />
+          <Stack.Screen name="MemberManage" component={MemberManageScreen} />
+        </Stack.Navigator>
+      </WelcomeProvider>
     </View>
   );
 }
