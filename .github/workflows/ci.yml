@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+# cancel-in-progress 는 쓰지 않는다: 취소된 실행도 Orca 의 github.ci_failed 를 깨운다 (spec §4.1).
+
+jobs:
+  CI:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.5
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bunx tsc --noEmit -p .
+      - name: Lint
+        run: bun run lint
+      - name: Edge Function tests
+        shell: bash
+        run: bun test ./supabase/functions/link-preview/__tests__/*.test.ts
