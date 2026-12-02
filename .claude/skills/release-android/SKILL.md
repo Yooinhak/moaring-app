@@ -9,7 +9,7 @@ Play Console 업로드·게시는 **사용자가 문구·트랙·비율을 확�
 
 ## 1. 사전 확인
 - 현재 브랜치 `develop`, 작업 트리 깨끗(`git status --porcelain` 비어 있음, `supabase/.temp/` 제외).
-- `bunx tsc --noEmit -p .` 통과. `bun run lint` 는 `--max-warnings 0` 이라 경고 1개도 exit 1 — 새 경고가 아니면(알려진: Toast.tsx:60) 기록만 하고 진행, 새 경고·에러면 중단.
+- `bunx tsc --noEmit -p .` 통과, `bun run lint` 통과(경고 0 — CI 와 같은 기준). 실패하면 중단.
 - 현재 버전: `jq -r '.expo.version, .expo.android.versionCode' app.json`.
 - Play Console 에 올라간 최고 versionCode 를 사용자에게 확인받는다 (기록: 0.0.7 = 7 Alpha 업로드; 0.0.8 = 8 미업로드 — 2026-11-17 기준).
 
