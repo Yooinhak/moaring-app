@@ -10,7 +10,11 @@ Play Console 업로드·게시는 **사용자가 문구·트랙·비율을 확�
 ## 1. 사전 확인
 - 위치: 메인 체크아웃 `/Users/yuinhag/git-inhak/moaring-app` (`.env` 가 여기에만 있다 — 새 워크트리에서는 AAB 빌드가 `scripts/check-env.js` 에서 멈춘다).
 - 작업 트리 깨끗(`git status --porcelain` 비어 있음, `supabase/.temp/` 제외). 아니면 중단하고 사용자에게 알린다.
-- `git fetch origin && git switch develop && git pull --ff-only`. 이어서 `test "$(git rev-parse HEAD)" = "$(git rev-parse origin/develop)"` 가 실패하면 중단 (오래된 develop 으로 AAB 를 만들지 않는다).
+- 다음을 실행한다. 마지막 `test` 가 실패하면 즉시 중단한다 (오래된 develop 으로 AAB 를 만들지 않는다).
+  ```bash
+  git fetch origin && git switch develop && git pull --ff-only
+  test "$(git rev-parse HEAD)" = "$(git rev-parse origin/develop)" || { echo "develop 이 origin/develop 과 다름 — 중단"; exit 1; }
+  ```
 - `bun install --frozen-lockfile`.
 - `bunx tsc --noEmit -p .` 통과, `bun run lint` 통과(경고 0 — CI 와 같은 기준). 실패하면 중단.
 - 현재 버전: `jq -r '.expo.version, .expo.android.versionCode' app.json`.
