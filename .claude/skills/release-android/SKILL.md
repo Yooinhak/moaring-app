@@ -69,6 +69,6 @@ debug 키면 중단하고 `plugins/withReleaseSigning.js` 와 `~/.gradle/gradle.
 **"출시 시작" 직전 요약을 다시 보여주고 명시적 확인을 받은 뒤 클릭.**
 
 ## 7. 마무리
-- `git tag v$V && git push origin develop --tags` (사용자 확인 후).
+- `git tag v$V && git push origin develop "v$V"` (사용자 확인 후).
 - `develop → main` PR 생성 여부 사용자에게 확인.
 - 보고: 게시 상태, 비율, 다음 확대 시점(2~3일 후 비정상 종료율 확인).

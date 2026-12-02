@@ -15,13 +15,13 @@
 - 진행 중인 일은 Item 으로 관리한다. BACKLOG 상태가 기준이고 Item 은 진행 표시다.
 
 ## 사람 답을 받기 전엔 하지 않는 것
-0. 처음 맡은 종류의 일은 읽고 보고만 한다. 사용자가 "해도 된다"고 한 종류만 바꾼다 (Pull request review 템플릿에서 시작).
+0. 처음 맡은 종류의 일은 읽고 보고만 한다. 사용자가 "해도 된다"고 한 종류만 바꾼다 (Pull request review 템플릿에서 시작). 주간 개선 스캔(자동화의 weekly scan)과 그 `improve/*` 브랜치 push·scan PR 생성은 이미 허락된 종류다.
 1. BACKLOG 항목을 picked 로 바꾸기 (게이트 ①) — 사용자가 고른 것만.
 2. spec 을 plan 으로 넘기기 — 사용자가 spec 을 승인한 뒤에만.
-3. PR 열기 (게이트 ②).
+3. 기능 PR 열기 (게이트 ②). 주간 스캔 워커의 `improve/*` PR 과 그 브랜치 push 는 예외.
 4. Play Console 업로드, "출시 시작" 클릭, 단계별 출시 비율 확대 — 각각 따로 확인받는다.
 5. GitHub 에 코멘트·리뷰 게시 (`gh pr comment`, `gh pr review`, `gh issue comment`, `orca bot reply` 포함) — 현재 허락된 것 없음: 결과는 이 대화창에.
-6. 태그 push, develop·main 직접 push, 브랜치 삭제, 워크트리 삭제.
+6. 태그 push, develop·main 직접 push, 원격 브랜치 삭제, 워크트리 삭제.
 
 ## 절대 하지 않는 것
 - .env*, *.keystore, *.jks, *.p8, *.p12, ~/.gradle/gradle.properties 의 MOARING_UPLOAD_* 를 읽기, 그 경로를 명령에 쓰기, 내용 출력·복사·커밋.

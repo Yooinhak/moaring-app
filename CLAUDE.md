@@ -45,7 +45,7 @@
 ## 개선 사이클
 1. 매주 월 09:00 KST Orca 봇 `moa` 가 워커로 `/improve-scan` 실행 → `docs/improve/YYYY-MM-DD-candidates.md` + `docs/improve/BACKLOG.md` 갱신(머지된 PR 의 `BACKLOG:` 줄로 done 동기화 포함) → `develop` 대상 PR.
 2. 같은 워커가 이어서 `/improve-signals` → Play Console·Sentry 신호 집계를 같은 PR 에 추가 (상세는 봇 대화창). 수동 실행도 가능.
-3. 사용자가 후보 1개 선택 → BACKLOG 상태 `picked`. ← 게이트 ① (picked 표시는 scan PR 을 develop 에 머지한 뒤 develop 에서, 또는 그 PR 브랜치에서 — 다음 스캔 전에 scan PR 을 머지·닫아야 한다)
+3. 사용자가 후보 1개 선택 → BACKLOG 상태 `picked`. ← 게이트 ① (picked 표시는 scan PR 브랜치에서 하고, 그 scan PR 을 develop 에 머지한다 (닫으면 picked·done 변경이 사라진다). 다음 스캔 전에 scan PR 을 머지해야 한다)
 4. `superpowers:brainstorming` → spec (`docs/superpowers/specs/`, **"검증" 섹션 필수**: 화면·조작·기대 결과).
 5. `superpowers:writing-plans` → plan (`docs/superpowers/plans/`).
 6. `superpowers:executing-plans` 또는 `subagent-driven-development` → `feature/<slug>` 에서 구현.

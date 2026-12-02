@@ -63,7 +63,7 @@ description: 모아링 주간 개선 후보 스캔. 코드·UX·경쟁 앱을 �
 
 ## 6. BACKLOG 갱신
 1. 새 후보: 표 끝에 후보마다 `| I-NNN | <제목> | open | $D #<번호> | |` 추가. `#<번호>` 는 후보 문서 안의 후보 번호(PR 번호 아님).
-2. done 동기화 (멱등): `env -u GH_TOKEN gh pr list -R Yooinhak/moaring-app --base develop --state merged --limit 100 --json number,url,body` 를 읽고, 각 본문에서 HTML 주석(`<!-- … -->`)을 지운 뒤 줄 전체가 `^BACKLOG: (I-[0-9]{3})\s*$` 인 줄만 쓴다. 그 ID 의 행 상태가 `done` 이 아니면 `done` 으로 바꾸고 "링크·메모" 칸 끝에 ` · <PR url>` 을 붙인다. 본문의 다른 곳에 나오는 ID 는 무시한다. 상태가 `open`·`picked` 인 행만 바꾼다 — `rejected`·`parked`·`done` 행은 덮어쓰지 않는다. BACKLOG 표에 해당 ID 행이 없으면 건너뛰고 문서 "스캔 메모"에 적는다. `gh` 가 실패하면 이 단계만 건너뛰고 문서 "스캔 메모"에 "done 동기화 미실행" 을 적는다.
+2. done 동기화 (멱등): `env -u GH_TOKEN gh pr list -R Yooinhak/moaring-app --base develop --state merged --limit 100 --json number,url,body` 를 읽고, 각 본문에서 HTML 주석(`<!-- … -->`)을 지운 뒤 줄 전체가 `^BACKLOG: (I-[0-9]{3,})\s*$` 인 줄만 쓴다. 그 ID 의 행 상태가 `done` 이 아니면 `done` 으로 바꾸고 "링크·메모" 칸 끝에 ` · <PR url>` 을 붙인다. 본문의 다른 곳에 나오는 ID 는 무시한다. 상태가 `open`·`picked` 인 행만 바꾼다 — `rejected`·`parked`·`done` 행은 덮어쓰지 않는다. BACKLOG 표에 해당 ID 행이 없으면 건너뛰고 문서 "스캔 메모"에 적는다. `gh` 가 실패하면 이 단계만 건너뛰고 문서 "스캔 메모"에 "done 동기화 미실행" 을 적는다.
 3. 그 밖의 기존 행은 건드리지 않는다 (2번의 상태·링크 갱신만 예외).
 
 ## 7. 커밋·PR
