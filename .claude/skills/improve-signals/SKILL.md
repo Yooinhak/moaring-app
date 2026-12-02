@@ -40,11 +40,13 @@ description: (로컬 전용) Play Console 의 비정상 종료·ANR·리뷰와 S
 ## 신호 (YYYY-MM-DD 확인)
 ### Play Console
 - 비정상 종료율 x.x% / ANR x.x% (28일)
-- 상위 비정상 종료: <예외> @ <프레임> — 사용자 N명
-- 리뷰: <별점 분포>, 주요 불만 "<15단어 이하 인용>"
+- 상위 비정상 종료 예외 클래스: <클래스명만> — 사용자 N명
+- 리뷰: <별점 분포>, 주요 불만 주제 <한 단어~짧은 구, 원문 인용 없음>
 ### Sentry
-- <이슈 제목> — 이벤트 N, 사용자 N, 릴리스 x.y.z
+- 상위 이슈 N개 — 이벤트 합계 N, 사용자 합계 N
 ```
+
+저장소는 공개다. 스택 프레임, Sentry 이슈 제목·상세, 리뷰 원문 인용은 문서에 쓰지 않는다. Orca 봇이 실행했으면 이 상세를 봇에게 돌려주고 (봇이 대화창에 올린다), 사람이 직접 실행했으면 대화로만 보고한다.
 
 신호 중 기존 후보·BACKLOG 에 없는 실제 문제(재현 가능한 크래시, 반복 불만)는 대상 브랜치의 BACKLOG 에 행을 추가한다.
 - 새 ID = 대상 브랜치 BACKLOG 의 최대 `I-NNN` + 1.
@@ -58,4 +60,4 @@ description: (로컬 전용) Play Console 의 비정상 종료·ANR·리뷰와 S
 git add docs/improve/
 git commit -m "chore. YYYY-MM-DD 개선 신호 (Play Console·Sentry)"
 ```
-- 푸시는 사용자 확인 후에만 한다. improve 브랜치면 기존 PR 에 반영된다.
+- 푸시는 사용자 확인 후에만 한다. 예외: Orca 봇 `moa` 의 주간 스캔 워커가 방금 만든 `improve/$D` 브랜치에서는 확인 없이 `git push` 한다. improve 브랜치면 기존 PR 에 반영된다.
