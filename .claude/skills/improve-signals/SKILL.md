@@ -14,7 +14,7 @@ description: (로컬 전용) Play Console 의 비정상 종료·ANR·리뷰와 S
 4. develop 의 최신 문서: `git ls-tree --name-only origin/develop docs/improve/ | grep -- '-candidates.md$' | sort | tail -1` (origin/develop 이 없으면 `develop`).
 5. 날짜가 더 최신인 쪽을 대상으로 한다. 날짜가 같거나 그 improve 브랜치가 이미 origin/develop 에 머지됐으면(`git merge-base --is-ancestor <branch> origin/develop`) develop 의 문서를 우선한다.
    - improve 브랜치 쪽이면 그 브랜치로 `git switch` (원격에만 있으면 `git switch -c <name> --track origin/<name>`). origin 에 대응 브랜치가 있으면 전환 후 `git pull --ff-only`. 커밋도 그 브랜치에 한다.
-   - develop 문서 쪽이면 `origin/develop`(없으면 로컬 develop)에서 `git switch -c improve/<문서날짜>-signals` 로 새 브랜치를 만들고 거기에 커밋한다. 이미 `improve/<문서날짜>-signals` 가 있으면 새로 만들지 말고 그 브랜치로 전환한다 (원격에만 있으면 위와 같이 `--track` 후 `pull --ff-only`).
+   - develop 문서 쪽이면 `origin/develop`(없으면 로컬 develop)에서 `git switch -c improve/<문서날짜>-signals --no-track origin/develop` (origin/develop 이 없으면 마지막 인자를 `develop`) 로 새 브랜치를 만들고 거기에 커밋한다. 이미 `improve/<문서날짜>-signals` 가 있으면 새로 만들지 말고 그 브랜치로 전환한다 (원격에만 있으면 위와 같이 `--track` 후 `pull --ff-only`).
 6. 둘 다 없으면 "후보 문서 없음 — /improve-scan 먼저" 보고 후 종료. develop·main 에 직접 커밋하지 않는다.
 
 ## 2. Play Console (claude-in-chrome)
@@ -40,16 +40,19 @@ description: (로컬 전용) Play Console 의 비정상 종료·ANR·리뷰와 S
 ## 신호 (YYYY-MM-DD 확인)
 ### Play Console
 - 비정상 종료율 x.x% / ANR x.x% (28일)
-- 상위 비정상 종료: <예외> @ <프레임> — 사용자 N명
-- 리뷰: <별점 분포>, 주요 불만 "<15단어 이하 인용>"
+- 상위 비정상 종료 예외 클래스: <클래스명만> — 사용자 N명
+- 리뷰: <별점 분포>, 주요 불만 주제 <한 단어~짧은 구, 원문 인용 없음>
 ### Sentry
-- <이슈 제목> — 이벤트 N, 사용자 N, 릴리스 x.y.z
+- 상위 이슈 N개 — 이벤트 합계 N, 사용자 합계 N
 ```
+
+저장소는 공개다. 스택 프레임, Sentry 이슈 제목·상세, 리뷰 원문 인용은 문서에 쓰지 않는다. Orca 봇이 실행했으면 이 상세를 봇에게 돌려주고 (봇이 대화창에 올린다), 사람이 직접 실행했으면 대화로만 보고한다.
 
 신호 중 기존 후보·BACKLOG 에 없는 실제 문제(재현 가능한 크래시, 반복 불만)는 대상 브랜치의 BACKLOG 에 행을 추가한다.
 - 새 ID = 대상 브랜치 BACKLOG 의 최대 `I-NNN` + 1.
 - 기존 행 중 취지가 같은 것이 있으면 추가하지 않는다.
 - 행 형식: `| I-NNN | <제목> | open | 신호 YYYY-MM-DD | <근거> |`
+- 제목·근거 칸도 집계 수준만 쓴다 (예외 클래스명·건수·불만 주제어 정도). 스택 프레임, Sentry 이슈 제목 원문, 리뷰 원문은 금지. 상세는 봇 대화창/사용자에게만 전한다.
 
 ## 5. 커밋
 - 대상 브랜치에서 커밋한다.
@@ -58,4 +61,4 @@ description: (로컬 전용) Play Console 의 비정상 종료·ANR·리뷰와 S
 git add docs/improve/
 git commit -m "chore. YYYY-MM-DD 개선 신호 (Play Console·Sentry)"
 ```
-- 푸시는 사용자 확인 후에만 한다. improve 브랜치면 기존 PR 에 반영된다.
+- 푸시는 사용자 확인 후에만 한다. 예외: Orca 봇 `moa` 의 주간 스캔 워커가 만들었거나 작업 중인 `improve/*` 브랜치(`-signals` 포함)에서만 확인 없이 푸시하며, 반드시 `git push -u origin HEAD` 처럼 브랜치를 명시한다 (맨 `git push` 금지, develop·main 푸시 금지). improve 브랜치면 기존 PR 에 반영된다.

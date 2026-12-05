@@ -57,7 +57,9 @@ function ToastItem({ toast, onDone }: { toast: ToastMessage; onDone: (id: number
     }, duration);
 
     return () => clearTimeout(timer);
-  }, []);
+    // 다섯 값 모두 마운트 동안 바뀌지 않는다: opacity·translateY 는 useRef().current,
+    // onDone 은 useCallback([]) 인 handleDone, toast 는 key={t.id} 로 고정. 그래서 마운트 1회 동작 그대로.
+  }, [duration, onDone, opacity, toast.id, translateY]);
 
   const isSuccess = toast.type === 'success';
 

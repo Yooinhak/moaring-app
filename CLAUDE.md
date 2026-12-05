@@ -4,6 +4,7 @@
 - 응답은 한국어.
 - 패키지 매니저 bun. Expo 관련 패키지는 반드시 `npx expo install` (bun add 금지 — SDK 비호환 버전이 조용히 들어감).
 - 스택: Expo SDK 55, RN 0.83, Supabase(Auth·Postgres RLS·Edge Functions), React Query v5. 상세는 README.md, docs/superpowers/ (spec·plan·HANDOFF).
+- `gh` 는 `env -u GH_TOKEN gh …` 로 호출 (Orca 세션 환경의 만료된 GH_TOKEN 이 키링 로그인을 가림).
 
 ## 커밋·브랜치
 - 커밋 메시지: `feat. 한국어 설명` / `fix. …` / `chore. …` / `test. …`
@@ -42,15 +43,22 @@
 - 절차: `/release-android` 스킬.
 
 ## 개선 사이클
-1. 매주 월 09:00 KST 클라우드가 `/improve-scan` 실행 → `docs/improve/YYYY-MM-DD-candidates.md` + `docs/improve/BACKLOG.md` 갱신 → `develop` 대상 PR.
-2. (선택, 로컬) `/improve-signals` → Play Console·Sentry 신호를 같은 문서에 추가.
-3. 사용자가 후보 1개 선택 → BACKLOG 상태 `picked`. ← 게이트 ① (picked 표시는 scan PR 을 develop 에 머지한 뒤 develop 에서, 또는 그 PR 브랜치에서 — 다음 스캔 전에 scan PR 을 머지·닫아야 한다)
+1. 매주 월 09:00 KST Orca 봇 `moa` 가 워커로 `/improve-scan` 실행 → `docs/improve/YYYY-MM-DD-candidates.md` + `docs/improve/BACKLOG.md` 갱신(머지된 PR 의 `BACKLOG:` 줄로 done 동기화 포함) → `develop` 대상 PR.
+2. 같은 워커가 이어서 `/improve-signals` → Play Console·Sentry 신호 집계를 같은 PR 에 추가 (상세는 봇 대화창). 수동 실행도 가능.
+3. 사용자가 후보 1개 선택 → BACKLOG 상태 `picked`. ← 게이트 ① (picked 표시는 scan PR 브랜치에서 하고, 그 scan PR 을 develop 에 머지한다 (닫으면 picked·done 변경이 사라진다). 다음 스캔 전에 scan PR 을 머지해야 한다)
 4. `superpowers:brainstorming` → spec (`docs/superpowers/specs/`, **"검증" 섹션 필수**: 화면·조작·기대 결과).
 5. `superpowers:writing-plans` → plan (`docs/superpowers/plans/`).
 6. `superpowers:executing-plans` 또는 `subagent-driven-development` → `feature/<slug>` 에서 구현.
 7. 검증: tsc + lint + 관련 bun test + spec 검증 섹션 시뮬레이터 체크.
 8. `superpowers:finishing-a-development-branch` → `develop` 대상 PR. ← 게이트 ②
-9. 머지 후 BACKLOG 상태 `done` + PR 링크.
+9. 머지 후 BACKLOG `done` + PR 링크는 다음 improve-scan 이 PR 본문 `BACKLOG: I-NNN` 줄로 자동 반영 (develop 에 직접 커밋하지 않음).
 10. done 항목이 쌓이면 `/release-android`.
 
 BACKLOG 상태값: `open` / `picked` / `done` / `rejected` / `parked` (rejected·parked 는 한 줄 이유 필수).
+
+## Orca 봇 `moa`
+- Orca 상주 봇. 개선 사이클 운영·PR 검증·릴리스 보조·위임 구현. 설계: `docs/superpowers/specs/2026-11-28-orca-bot-teammate-design.md`.
+- 규칙 원본 `docs/bots/moa/SOUL.md` (봇 홈 `~/.orca/bots/moa/SOUL.md` 에 복사해 사용 — 원본을 고치면 다시 복사).
+- 자동화 명령·prompt 원본 `docs/bots/moa/automations.md`, `docs/bots/moa/prompts/`.
+- 봇은 게이트 ①②, spec 승인, Play 업로드·출시·확대, GitHub 게시 전에 반드시 사용자에게 묻는다. PR 머지는 하지 않는다.
+- 저장소 작업은 워커(`--base-branch origin/develop`)로만. 릴리스 빌드는 메인 체크아웃에서.

@@ -15,3 +15,4 @@
 | I-004 | Google·Kakao 네이티브 로그인 (signInWithIdToken) — 로그인 화면 supabase.co 도메인 노출 제거 | open | 수동 | I-003 과 OAuth 클라이언트 설정 겹침 |
 | I-005 | Jest(jest-expo) 단위 테스트 도입 | parked | 수동 | 하네스 1차 범위 밖 |
 | I-006 | Maestro E2E 도입 | parked | 수동 | 하네스 1차 범위 밖, 빌드 시간 부담 |
+| I-008 | Orca 봇 팀원 "모아" 도입 — 개선 사이클·PR 검증·릴리스 보조·위임 구현 + GitHub Actions CI | picked | 수동 | docs/superpowers/specs/2026-11-28-orca-bot-teammate-design.md |

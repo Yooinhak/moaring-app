@@ -8,8 +8,15 @@ description: 모아링 Android 릴리스. 버전·versionCode 올림 → 서명�
 Play Console 업로드·게시는 **사용자가 문구·트랙·비율을 확인한 뒤에만** 한다.
 
 ## 1. 사전 확인
-- 현재 브랜치 `develop`, 작업 트리 깨끗(`git status --porcelain` 비어 있음, `supabase/.temp/` 제외).
-- `bunx tsc --noEmit -p .` 통과. `bun run lint` 는 `--max-warnings 0` 이라 경고 1개도 exit 1 — 새 경고가 아니면(알려진: Toast.tsx:60) 기록만 하고 진행, 새 경고·에러면 중단.
+- 위치: 메인 체크아웃 `/Users/yuinhag/git-inhak/moaring-app` (`.env` 가 여기에만 있다 — 새 워크트리에서는 AAB 빌드가 `scripts/check-env.js` 에서 멈춘다).
+- 작업 트리 깨끗(`git status --porcelain` 비어 있음, `supabase/.temp/` 제외). 아니면 중단하고 사용자에게 알린다.
+- 다음을 실행한다. 마지막 `test` 가 실패하면 즉시 중단한다 (오래된 develop 으로 AAB 를 만들지 않는다).
+  ```bash
+  git fetch origin && git switch develop && git pull --ff-only
+  test "$(git rev-parse HEAD)" = "$(git rev-parse origin/develop)" || { echo "develop 이 origin/develop 과 다름 — 중단"; exit 1; }
+  ```
+- `bun install --frozen-lockfile`.
+- `bunx tsc --noEmit -p .` 통과, `bun run lint` 통과(경고 0 — CI 와 같은 기준). 실패하면 중단.
 - 현재 버전: `jq -r '.expo.version, .expo.android.versionCode' app.json`.
 - Play Console 에 올라간 최고 versionCode 를 사용자에게 확인받는다 (기록: 0.0.7 = 7 Alpha 업로드; 0.0.8 = 8 미업로드 — 2026-11-17 기준).
 
@@ -62,6 +69,6 @@ debug 키면 중단하고 `plugins/withReleaseSigning.js` 와 `~/.gradle/gradle.
 **"출시 시작" 직전 요약을 다시 보여주고 명시적 확인을 받은 뒤 클릭.**
 
 ## 7. 마무리
-- `git tag v$V && git push origin develop --tags` (사용자 확인 후).
+- `git tag v$V && git push origin develop "v$V"` (사용자 확인 후).
 - `develop → main` PR 생성 여부 사용자에게 확인.
 - 보고: 게시 상태, 비율, 다음 확대 시점(2~3일 후 비정상 종료율 확인).

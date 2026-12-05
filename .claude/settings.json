@@ -23,6 +23,7 @@
       "Read(**/*.p12)",
       "Read(**/*.pem)",
       "Read(**/*.key)",
+      "Read(~/.gradle/gradle.properties)",
       "Bash(supabase db reset*)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
