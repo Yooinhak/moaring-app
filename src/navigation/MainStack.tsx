@@ -22,7 +22,7 @@ const Stack = createNativeStackNavigator<MainStackParamList>();
 export default function MainStack() {
   return (
     <View style={{ flex: 1 }}>
-      {/* 웰컴 캐러셀은 오버레이 — 아래 화면·시트(초대 수락·공유 인텐트)는 그대로 마운트된다 */}
+      {/* 웰컴 캐러셀은 오버레이 — Home 시트(Modal)는 캐러셀 판정·표시 중 미뤄졌다가 닫으면 뜬다 */}
       <WelcomeProvider>
         <OfflineBanner />
         <Stack.Navigator screenOptions={{ headerShown: false }}>

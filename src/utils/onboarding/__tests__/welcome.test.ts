@@ -1,7 +1,7 @@
 // 실행: bun test ./src/utils/onboarding/__tests__/welcome.test.ts
 import { describe, expect, test } from 'bun:test';
 
-import { decideWelcome, WELCOME_SEEN, welcomeSlides } from '../welcome';
+import { decideWelcome, gateAfterDecision, sheetsAllowed, WELCOME_SEEN, welcomeSlides } from '../welcome';
 
 describe('decideWelcome', () => {
   test('이미 봤으면 skip — 링크 수와 무관', () => {
@@ -44,5 +44,24 @@ describe('welcomeSlides', () => {
     const share = welcomeSlides('ios', true)[1];
     expect(share.title).toBe('공유하기 한 번이면 저장');
     expect(share.body).toContain('더 보기');
+  });
+});
+
+describe('웰컴 게이트 — Home 시트를 언제 열어도 되나', () => {
+  test('판정 중·캐러셀 표시 중엔 시트를 미룬다', () => {
+    expect(sheetsAllowed('deciding')).toBe(false);
+    expect(sheetsAllowed('showing')).toBe(false);
+    expect(sheetsAllowed('done')).toBe(true);
+  });
+  test('판정 show → showing, 그 밖 → done', () => {
+    expect(gateAfterDecision('deciding', 'show')).toBe('showing');
+    expect(gateAfterDecision('deciding', 'skip')).toBe('done');
+    expect(gateAfterDecision('deciding', 'markSeen')).toBe('done');
+  });
+  test('시간 초과로 이미 done 이면 늦은 show 판정은 무시 — 열린 시트 위에 캐러셀을 깔지 않는다', () => {
+    expect(gateAfterDecision('done', 'show')).toBe('done');
+  });
+  test('다시 보기로 이미 showing 이면 늦은 판정이 닫지 않는다', () => {
+    expect(gateAfterDecision('showing', 'skip')).toBe('showing');
   });
 });

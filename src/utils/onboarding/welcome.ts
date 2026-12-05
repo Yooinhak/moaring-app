@@ -66,3 +66,26 @@ export function welcomeSlides(platform: string, iosShareExtensionShipped = false
     },
   ];
 }
+
+/**
+ * 캐러셀 판정 단계 — Home 의 시트(초대 수락·공유 저장)를 언제 열어도 되는지 정한다.
+ * 시트는 RN <Modal>(별도 네이티브 창)이라 캐러셀 오버레이보다 항상 위에 그려진다.
+ * 그래서 판정 중·캐러셀 표시 중에는 시트를 미뤘다가 'done' 이 되면 연다.
+ * - deciding: 아직 판정 전 (사용자·링크 수 로딩 중)
+ * - showing: 캐러셀이 떠 있음
+ * - done: 판정 끝·캐러셀 닫힘·판정 실패·시간 초과 → 시트를 열어도 된다
+ */
+export type WelcomeGate = 'deciding' | 'showing' | 'done';
+
+/** 판정 결과 반영. 이미 'deciding' 을 벗어났으면(시간 초과로 시트가 열렸을 수 있음) 그대로 둔다 */
+export function gateAfterDecision(current: WelcomeGate, decision: WelcomeDecision): WelcomeGate {
+  if (current !== 'deciding') return current;
+  return decision === 'show' ? 'showing' : 'done';
+}
+
+/** 판정이 이 시간 안에 끝나지 않으면 시트를 막지 않는다 (오프라인 등) — 캐러셀은 다음 실행 때 */
+export const WELCOME_DECIDE_TIMEOUT_MS = 4000;
+
+export function sheetsAllowed(gate: WelcomeGate): boolean {
+  return gate === 'done';
+}
