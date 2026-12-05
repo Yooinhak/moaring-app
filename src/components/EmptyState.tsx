@@ -35,8 +35,6 @@ interface EmptyStateProps {
    * CTA 가 1순위 행동이면 hint 는 "이런 방법도 있어요" 급 2순위 정보 — 그래서 더 작고 흐리다.
    */
   hint?: string;
-  /** 일러스트 한 변 크기 (기본 120). 웰컴 캐러셀처럼 화면 주인공일 때 키운다 */
-  illustSize?: number;
 }
 
 /** 일러스트 팔레트 — 4단 톤 (딥 스트로크 / 프라이머리 / 파스텔 / 틴트) */
@@ -194,7 +192,7 @@ const ILLUST: Record<EmptyStateProps['type'], (props: { p: Palette }) => React.J
   search: SearchIllust,
 };
 
-export default function EmptyState({ type, title, subtitle, mood, children, hint, illustSize }: EmptyStateProps) {
+export default function EmptyState({ type, title, subtitle, mood, children, hint }: EmptyStateProps) {
   // key 는 SVG def id 접두사 — 무드마다 달라야 같은 화면에 두 팔레트가 섞여도 안 겹친다
   const palette: Palette = mood ? { key: mood, ...moods[mood].illust } : INDIGO;
   const Illust = ILLUST[type];
@@ -202,7 +200,7 @@ export default function EmptyState({ type, title, subtitle, mood, children, hint
 
   return (
     <View style={styles.container}>
-      <View style={[styles.illust, illustSize ? { width: illustSize, height: illustSize } : null]}>
+      <View style={styles.illust}>
         <Illust p={palette} />
       </View>
       <Text style={styles.title}>{title}</Text>

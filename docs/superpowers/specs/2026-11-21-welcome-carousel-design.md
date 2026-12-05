@@ -29,11 +29,11 @@
 
 전체 화면 오버레이. 가로 페이징 3장. 하단에 점 인디케이터와 버튼, 우상단 "건너뛰기".
 
-| # | 일러스트 (기존 EmptyState 재사용) | 배경 | 제목 | 본문 |
+| # | 장면 (WelcomeScenes — 앱 UI 축소판, 2026-12-05 사용자 피드백으로 아이콘에서 변경) | 배경 | 제목 | 본문 |
 |---|---|---|---|---|
-| 1 | folder | 개인(라벤더) | 흩어진 링크를 한 곳에 | 인스타에서 본 맛집, 유튜브에서 본 카페 — 폴더를 만들어 차곡차곡 모아보세요 |
-| 2 | link | 개인(라벤더) | 공유하기 한 번이면 저장 | 플랫폼별 (아래) |
-| 3 | folder + sunset 무드 | sunset 무드로 크로스페이드 | 친구와 함께 모아요 | 그룹을 만들어 친구를 초대하면 서로 담은 링크가 한 곳에 모여요. 배경색이 지금 어느 공간인지 알려줘요 |
+| 1 | 링크 카드 3장 → "주말 맛집" 폴더 | 개인(라벤더) | 흩어진 링크를 한 곳에 | 인스타에서 본 맛집, 유튜브에서 본 카페 — 폴더를 만들어 차곡차곡 모아보세요 |
+| 2 | Android: 공유 시트 + 모아링 강조 + 저장 토스트 / iOS: 복사 → ＋ → 자동 채움 시트 | 개인(라벤더) | 공유하기 한 번이면 저장 | 플랫폼별 (아래) |
+| 3 | 공유 폴더 + 친구 아바타 + "○○님이 담았어요" |  sunset 무드로 크로스페이드 | 친구와 함께 모아요 | 그룹을 만들어 친구를 초대하면 서로 담은 링크가 한 곳에 모여요. 배경색이 지금 어느 공간인지 알려줘요 |
 
 2번 본문:
 - Android: 유튜브·인스타에서 "공유" → 모아링을 누르면 끝. 목록에 없으면 "더보기"에서 찾아 고정해두세요
@@ -74,7 +74,8 @@
 | `src/utils/onboarding/welcomeStorage.ts` | 신규 — AsyncStorage 읽기·쓰기·삭제 |
 | `src/hooks/queries/useTotalLinkCount.ts` | 신규 |
 | `src/contexts/WelcomeContext.tsx` | 신규 — 표시 판정, `openWelcome()`, 오버레이 렌더 |
-| `src/components/WelcomeCarousel.tsx` | 신규 — 화면 |
+| `src/components/WelcomeCarousel.tsx` | 신규 — 화면 (루트 불투명 bg: 무드 크로스페이드 순간 아래 화면 비침 방지) |
+| `src/components/WelcomeScenes.tsx` | 신규 — 장별 장면 |
 | `src/navigation/MainStack.tsx` | WelcomeProvider 로 감싸기 |
 | `src/screens/ProfileScreen.tsx` | 링크 수 훅 공유, "앱 소개 다시 보기" 메뉴, 계정 삭제 시 키 삭제 |
 | `src/hooks/queries/index.ts`, `src/utils/react-query/queryKeys.ts` | export, 키 |

@@ -21,12 +21,12 @@ import { lightTap } from '../utils/haptics';
 import { welcomeSlides, type WelcomeSlide } from '../utils/onboarding/welcome';
 
 import Button from './Button';
-import EmptyState from './EmptyState';
 import GlassBackground from './GlassBackground';
+import WelcomeSceneView from './WelcomeScenes';
 
 /**
  * 첫 사용자 웰컴 캐러셀 — 3장 가로 페이징 (spec 2026-11-21-welcome-carousel §3).
- * 일러스트·타이포는 EmptyState 를 그대로 재사용해 앱 안의 빈 상태와 같은 언어로 말한다.
+ * 가운데는 아이콘 대신 그 기능을 쓰는 순간의 앱 UI 축소판 장면(WelcomeScenes)을 보여준다.
  * 3장에서 배경을 sunset 무드로 바꿔(GlassBackground 280ms 크로스페이드) "공간마다 공기가 다르다"를 보여준다.
  */
 
@@ -77,24 +77,22 @@ export default function WelcomeCarousel({ onClose }: WelcomeCarouselProps) {
   };
 
   const renderItem = useCallback(
-    ({ item }: { item: WelcomeSlide }) => (
+    ({ item, index: i }: { item: WelcomeSlide; index: number }) => (
       <View style={[styles.page, { width }]}>
-        <EmptyState
-          type={item.illust}
-          title={item.title}
-          subtitle={item.body}
-          mood={item.warm ? WARM_MOOD : undefined}
-          illustSize={168}
-        />
+        <WelcomeSceneView scene={item.scene} active={i === index} reduceMotion={reduceMotion} />
+        <Text style={styles.title}>{item.title}</Text>
+        <Text style={[styles.body, { color: item.warm ? moods[WARM_MOOD].metaText : colors.textMuted }]}>
+          {item.body}
+        </Text>
       </View>
     ),
-    [width],
+    [width, index, reduceMotion],
   );
 
   const accent = current.warm ? moods[WARM_MOOD].accent : colors.primary;
 
   return (
-    <View style={StyleSheet.absoluteFill} accessibilityViewIsModal>
+    <View style={[StyleSheet.absoluteFill, styles.root]} accessibilityViewIsModal>
       <GlassBackground variant="personal" mood={current.warm ? WARM_MOOD : undefined} />
 
       <View style={[styles.topRow, { paddingTop: insets.top + 8 }]}>
@@ -113,6 +111,7 @@ export default function WelcomeCarousel({ onClose }: WelcomeCarouselProps) {
         data={slides}
         keyExtractor={(s) => s.key}
         renderItem={renderItem}
+        extraData={index}
         horizontal
         pagingEnabled
         bounces={false}
@@ -145,6 +144,9 @@ export default function WelcomeCarousel({ onClose }: WelcomeCarouselProps) {
 }
 
 const styles = StyleSheet.create({
+  // 불투명 바닥 — GlassBackground 무드 크로스페이드 첫 1~2프레임(새 레이어 opacity 0 + 이전 레이어 Svg 재마운트)
+  // 동안 배경이 비어 아래 화면이 비치던 문제 방지. 일반 화면은 스크린 배경이 이 역할을 한다.
+  root: { backgroundColor: colors.bg },
   topRow: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -152,7 +154,16 @@ const styles = StyleSheet.create({
   },
   skip: { fontSize: 14, fontFamily: 'LINESeedKR', color: colors.textMuted, paddingVertical: 6 },
   list: { flex: 1 },
-  page: { flex: 1, justifyContent: 'center', paddingBottom: 40 },
+  page: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 32, paddingBottom: 24 },
+  title: {
+    fontSize: 21,
+    fontFamily: 'LINESeedKR-Bold',
+    color: colors.ink,
+    letterSpacing: -0.6,
+    marginTop: 36,
+    textAlign: 'center',
+  },
+  body: { fontSize: 14, fontFamily: 'LINESeedKR', textAlign: 'center', lineHeight: 23, marginTop: 10 },
   bottom: { paddingHorizontal: 22, gap: 22, alignItems: 'center' },
   dots: { flexDirection: 'row', gap: 7 },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.textFaint, opacity: 0.35 },

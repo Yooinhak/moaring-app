@@ -18,9 +18,12 @@ export function decideWelcome(stored: string | null, linkCount: number): Welcome
   return linkCount > 0 ? 'markSeen' : 'show';
 }
 
+export type WelcomeScene = 'collect' | 'shareSheet' | 'clipboard' | 'together';
+
 export interface WelcomeSlide {
   key: 'collect' | 'share' | 'together';
-  illust: 'folder' | 'link';
+  /** 가운데 장면 일러스트 — share 장은 플랫폼에 따라 공유 시트 / 복사 → ＋ */
+  scene: WelcomeScene;
   /** true 면 sunset 무드(공유 그룹 공기)로 배경을 바꾼다 */
   warm: boolean;
   title: string;
@@ -42,21 +45,21 @@ export function welcomeSlides(platform: string, iosShareExtensionShipped = false
   return [
     {
       key: 'collect',
-      illust: 'folder',
+      scene: 'collect',
       warm: false,
       title: '흩어진 링크를 한 곳에',
       body: '인스타에서 본 맛집, 유튜브에서 본 카페 —\n폴더를 만들어 차곡차곡 모아보세요',
     },
     {
       key: 'share',
-      illust: 'link',
+      scene: useShareSheet ? 'shareSheet' : 'clipboard',
       warm: false,
       title: useShareSheet ? '공유하기 한 번이면 저장' : '복사하면 바로 저장',
       body: shareBody,
     },
     {
       key: 'together',
-      illust: 'folder',
+      scene: 'together',
       warm: true,
       title: '친구와 함께 모아요',
       body: '그룹을 만들어 친구를 초대하면\n서로 담은 링크가 한 곳에 모여요.\n배경색이 지금 어느 공간인지 알려줘요',

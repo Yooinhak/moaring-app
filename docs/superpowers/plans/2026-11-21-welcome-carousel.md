@@ -4,7 +4,7 @@
 
 **Goal:** 첫 로그인한 신규 사용자에게 3장짜리 웰컴 캐러셀(모으기 / 공유하기로 저장 / 친구와 함께)을 한 번 보여준다.
 
-**Architecture:** MainStack 을 감싸는 `WelcomeProvider` 가 사용자별 AsyncStorage 키와 링크 수로 표시 여부를 1회 판정하고, 아래 화면 위에 `WelcomeCarousel` 오버레이를 그린다. 판정·문구는 RN 의존 없는 순수 모듈로 분리해 `bun test` 로 검증한다. 일러스트는 기존 `EmptyState` 를 재사용한다.
+**Architecture:** MainStack 을 감싸는 `WelcomeProvider` 가 사용자별 AsyncStorage 키와 링크 수로 표시 여부를 1회 판정하고, 아래 화면 위에 `WelcomeCarousel` 오버레이를 그린다. 판정·문구는 RN 의존 없는 순수 모듈로 분리해 `bun test` 로 검증한다. 가운데는 장별 장면(`WelcomeScenes`, 앱 UI 축소판)을 그린다.
 
 **Tech Stack:** Expo SDK 55 / RN 0.83, React Query v5, AsyncStorage 2.2, bun test.
 
@@ -44,7 +44,7 @@ Spec: `docs/superpowers/specs/2026-11-21-welcome-carousel-design.md`
 
 ### Task 3: 캐러셀 화면 + Provider + 연결
 
-**Files:** Create `src/components/WelcomeCarousel.tsx`, `src/contexts/WelcomeContext.tsx`. Modify `src/components/EmptyState.tsx` (`illustSize` prop), `src/navigation/MainStack.tsx`, `src/screens/ProfileScreen.tsx`.
+**Files:** Create `src/components/WelcomeCarousel.tsx`, `src/contexts/WelcomeContext.tsx`. Create `src/components/WelcomeScenes.tsx`. Modify `src/navigation/MainStack.tsx`, `src/screens/ProfileScreen.tsx`.
 
 **Produces:** `WelcomeProvider`, `useWelcome(): { openWelcome(): void }`, `<WelcomeCarousel onClose />`
 
@@ -57,5 +57,6 @@ Spec: `docs/superpowers/specs/2026-11-21-welcome-carousel-design.md`
 ### Task 4: 검증 + PR
 
 - [ ] spec §7 시뮬레이터 체크 1~8
-- [ ] Android APK 로 2장 문구·뒤로가기 확인
+- [x] Android APK 로 3장 장면·2장 문구 확인, 2→3장 배경 비침 수정 (실기기 SM-G991N)
+- [ ] Android 뒤로가기 닫기, 신규 계정 자동 표시 (§7)
 - [ ] `superpowers:finishing-a-development-branch` → `develop` PR (게이트 ②), 머지 후 BACKLOG I-007 `done`

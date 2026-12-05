@@ -25,6 +25,11 @@ describe('welcomeSlides', () => {
     expect(s.map((x) => x.key)).toEqual(['collect', 'share', 'together']);
     expect(s.map((x) => x.warm)).toEqual([false, false, true]);
   });
+  test('장면: Android 는 공유 시트, iOS(확장 전)는 복사 → ＋', () => {
+    expect(welcomeSlides('android').map((x) => x.scene)).toEqual(['collect', 'shareSheet', 'together']);
+    expect(welcomeSlides('ios')[1].scene).toBe('clipboard');
+    expect(welcomeSlides('ios', true)[1].scene).toBe('shareSheet');
+  });
   test('Android 는 공유 시트 안내 + "더보기" 고정 팁', () => {
     const share = welcomeSlides('android')[1];
     expect(share.title).toBe('공유하기 한 번이면 저장');
