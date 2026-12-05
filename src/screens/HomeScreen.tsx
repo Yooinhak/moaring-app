@@ -28,6 +28,7 @@ import { useToast } from '../components/Toast';
 import { suggestIdentity } from '../constants/emojiData';
 import { colors, FolderColorKey, getFolderColor, glass, shadows, typo } from '../constants/theme';
 import { useGroup } from '../contexts/GroupContext';
+import { useWelcome } from '../contexts/WelcomeContext';
 import {
   useCreateFolder,
   useDeferredDeleteFolder,
@@ -157,6 +158,7 @@ export default function HomeScreen() {
   const [createGroupVisible, setCreateGroupVisible] = useState(false);
   const [inviteTarget, setInviteTarget] = useState<{ id: string; name: string } | null>(null);
   const { inviteToken, clearInviteToken } = useInviteDeepLink();
+  const { sheetsAllowed } = useWelcome();
 
   // ── 폴더 데이터 ────────────────────────────────────────────
   const { data: folderList, isLoading, refetch, isRefetching } = useFoldersQuery(currentGroupId);
@@ -453,11 +455,12 @@ export default function HomeScreen() {
         groupId={inviteTarget?.id ?? null}
         groupName={inviteTarget?.name ?? ''}
       />
-      <InviteAcceptSheet token={inviteToken} onClose={clearInviteToken} />
+      {/* 웰컴 캐러셀 판정·표시 중에는 미룬다 — 시트(Modal)가 캐러셀 위를 덮지 않게 (WelcomeContext) */}
+      <InviteAcceptSheet token={sheetsAllowed ? inviteToken : null} onClose={clearInviteToken} />
 
       {/* ── 공유 인텐트 → 저장 위치 선택 (시안 09) ── */}
       <SaveLinkSheet
-        visible={!!pendingUrl}
+        visible={!!pendingUrl && sheetsAllowed}
         onClose={clearPendingUrl}
         initialUrl={pendingUrl}
         titleHint={pendingTitleHint}

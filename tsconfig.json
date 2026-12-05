@@ -7,6 +7,7 @@
   },
   "exclude": [
     "node_modules",
-    "supabase/functions/**/*"
+    "supabase/functions/**/*",
+    "src/**/__tests__/**"
   ]
 }

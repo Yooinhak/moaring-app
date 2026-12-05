@@ -14,6 +14,7 @@ import {
   ChevronRightIcon,
   FileTextIcon,
   LogOutIcon,
+  MessageCircleIcon,
   ShieldIcon,
   TrashIcon,
 } from '../components/icons';
@@ -23,7 +24,10 @@ import { useToast } from '../components/Toast';
 import { colors, glass, shadows } from '../constants/theme';
 import { EXTERNAL_URLS } from '../constants/urls';
 import { useGroup } from '../contexts/GroupContext';
+import { useWelcome } from '../contexts/WelcomeContext';
+import { useTotalLinkCountQuery } from '../hooks/queries';
 import { normalizeAvatarUrl } from '../utils/avatarUrl';
+import { clearWelcome } from '../utils/onboarding/welcomeStorage';
 import { queryKeys } from '../utils/react-query/queryKeys';
 import { supabase } from '../utils/supabase/client';
 
@@ -82,14 +86,9 @@ export default function ProfileScreen() {
     select: (data) => data.data.user,
   });
 
-  // 시안 11 통계: 내가 볼 수 있는 전체 링크 수 (RLS 기준, count 만 조회)
-  const { data: totalLinks } = useQuery({
-    queryKey: ['profile-total-links'],
-    queryFn: async () => {
-      const { count } = await supabase.from('posts').select('id', { count: 'exact', head: true });
-      return count ?? 0;
-    },
-  });
+  // 시안 11 통계: 내가 볼 수 있는 전체 링크 수 — 저장·삭제 시 FOLDER_LIST 무효화로 즉시 갱신
+  const { data: totalLinks } = useTotalLinkCountQuery();
+  const { openWelcome } = useWelcome();
 
   const handleSignOut = async () => {
     const { error } = await supabase.auth.signOut();
@@ -127,6 +126,7 @@ export default function ProfileScreen() {
       }
 
       // 성공: 서버에서 auth.users가 제거되어 현재 JWT는 무효 상태.
+      if (user?.id) await clearWelcome(user.id);
       await supabase.auth.signOut();
       setDeleteSheetVisible(false);
     } catch (err) {
@@ -187,6 +187,18 @@ export default function ProfileScreen() {
 
         {/* 문서 메뉴 */}
         <View style={[styles.card, styles.menuCard]}>
+          <TouchableOpacity
+            style={styles.menuRow}
+            onPress={openWelcome}
+            activeOpacity={0.5}
+            accessibilityRole="button"
+            accessibilityLabel="앱 소개 다시 보기"
+          >
+            <MessageCircleIcon size={18} color={colors.textMuted} />
+            <Text style={styles.menuLabel}>앱 소개 다시 보기</Text>
+            <ChevronRightIcon size={15} color={colors.iconFaint} />
+          </TouchableOpacity>
+          <View style={styles.divider} />
           <TouchableOpacity
             style={styles.menuRow}
             onPress={() => Linking.openURL(EXTERNAL_URLS.PRIVACY_POLICY)}
