@@ -5,6 +5,8 @@ import { useToast } from '../../components/Toast';
 import { queryKeys } from '../../utils/react-query/queryKeys';
 import { supabase } from '../../utils/supabase/client';
 
+import { TOTAL_LINK_COUNT_KEY } from './useTotalLinkCount';
+
 /** 그룹 역할 (001_groups_sharing.sql check 제약과 동일) */
 export type GroupRole = 'owner' | 'editor' | 'viewer';
 
@@ -266,6 +268,8 @@ export function useDeleteGroup() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [queryKeys.GROUP_LIST] });
+      // 볼 수 있는 링크가 바뀐다 → 프로필 "모은 링크" 수
+      queryClient.invalidateQueries({ queryKey: TOTAL_LINK_COUNT_KEY });
       showToast('success', '그룹이 삭제되었어요');
     },
     onError: () => showToast('error', '그룹 삭제에 실패했어요'),
@@ -291,6 +295,8 @@ export function useLeaveGroup() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [queryKeys.GROUP_LIST] });
+      // 볼 수 있는 링크가 바뀐다 → 프로필 "모은 링크" 수
+      queryClient.invalidateQueries({ queryKey: TOTAL_LINK_COUNT_KEY });
       showToast('success', '그룹에서 나갔어요');
     },
     onError: () => showToast('error', '그룹 나가기에 실패했어요'),
@@ -389,6 +395,8 @@ export function useJoinGroup() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [queryKeys.GROUP_LIST] });
+      // 볼 수 있는 링크가 바뀐다 → 프로필 "모은 링크" 수
+      queryClient.invalidateQueries({ queryKey: TOTAL_LINK_COUNT_KEY });
       queryClient.invalidateQueries({ queryKey: [queryKeys.GROUP_MEMBERS_PREVIEW] });
     },
   });
