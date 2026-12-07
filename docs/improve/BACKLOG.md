@@ -16,3 +16,4 @@
 | I-005 | Jest(jest-expo) 단위 테스트 도입 | parked | 수동 | 하네스 1차 범위 밖 |
 | I-006 | Maestro E2E 도입 | parked | 수동 | 하네스 1차 범위 밖, 빌드 시간 부담 |
 | I-007 | 첫 사용자 가이드 — 웰컴 캐러셀 (모으기 / 공유하기 저장 / 친구와 함께) | picked | 수동 | docs/superpowers/specs/2026-11-21-welcome-carousel-design.md |
+| I-009 | Android 릴리스 빌드 R8(코드 축소·난독화) 적용 + mapping 파일 Play 업로드 | open | 수동 | 왜: Play Console "DEX 코드 최적화가 기준점 미만입니다 (난독화 1%)" 해결 기한 2027-02, 릴리스마다 "가독화 파일 없음" 경고, AAB 약 66MB(1.0.1) 축소, 크래시 스택 가독화 · 현재: expo-build-properties 미사용, android/ 는 gitignore·prebuild 로 재생성 → 템플릿 기본값(minify 꺼짐) · 할 일: expo-build-properties 로 enableMinifyInReleaseBuilds(+shrinkResources) 켜기, mapping.txt 를 Play 에 업로드(Sentry 도 고려) · 위험: 리플렉션·JNI 의존성 keep 규칙(reanimated·worklets·expo-modules·modules/share-sheet·Sentry), 릴리스 AAB 실기기 확인 필수 · 크기 약 1일 · 점수 영향4 노력2 위험3 = 3 |
